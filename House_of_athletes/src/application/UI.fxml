@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="rootPane" maxHeight="-Infinity"
+	maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
+	prefHeight="675.0" prefWidth="1400.0" stylesheets="@UI.css"
+	xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+	fx:controller="application.Controller">
+
+	<left>
+		<VBox prefHeight="200.0" prefWidth="180.0" spacing="8.0"
+			styleClass="sidebar" BorderPane.alignment="CENTER">
+			<children>
+				<Button fx:id="cus_but" maxWidth="1.7976931348623157E308"
+					mnemonicParsing="false" onAction="#customer_click"
+					prefWidth="200.0" styleClass="sidebar-button" text="Customer" />
+				<Button fx:id="prod_but" maxWidth="1.7976931348623157E308"
+					mnemonicParsing="false" onAction="#product_click" prefWidth="200.0"
+					styleClass="sidebar-button" text="Product" />
+				<Button fx:id="cat_but" maxWidth="1.7976931348623157E308"
+					mnemonicParsing="false" onAction="#category_click"
+					prefWidth="200.0" styleClass="sidebar-button" text="Category" />
+				<Button fx:id="supp_but" maxWidth="1.7976931348623157E308"
+					mnemonicParsing="false" onAction="#supplier_click"
+					prefWidth="200.0" styleClass="sidebar-button" text="Supplier" />
+				<Button fx:id="emp_but" maxWidth="1.7976931348623157E308"
+					mnemonicParsing="false" onAction="#employee_click"
+					prefWidth="200.0" styleClass="sidebar-button" text="Employee" />
+				<Button fx:id="order_but" maxWidth="1.7976931348623157E308"
+					mnemonicParsing="false" onAction="#order_click" prefWidth="200.0"
+					styleClass="sidebar-button" text="Order" />
+				<Button fx:id="shop_but" mnemonicParsing="false"
+					onAction="#shop_click" styleClass="sidebar-button" text="Shop" />
+				<Button fx:id="ware_but" maxWidth="1.7976931348623157E308"
+					mnemonicParsing="false" onAction="#warehouse_click"
+					prefWidth="200.0" styleClass="sidebar-button" text="Warehouse" />
+				<Button fx:id="stock_but" maxWidth="1.7976931348623157E308"
+					mnemonicParsing="false" onAction="#stock_click" prefWidth="200.0"
+					styleClass="sidebar-button" text="Stocks" />
+				<Button fx:id="purc_but" maxWidth="1.7976931348623157E308"
+					mnemonicParsing="false" onAction="#purchases_click"
+					prefWidth="200.0" styleClass="sidebar-button" text="Purchases" />
+				<Button fx:id="dis_but" maxWidth="1.7976931348623157E308"
+					mnemonicParsing="false" onAction="#discount_click"
+					prefWidth="200.0" styleClass="sidebar-button" text="Discount" />
+				<Button fx:id="invo_but" maxWidth="1.7976931348623157E308"
+					mnemonicParsing="false" onAction="#invoices_click"
+					prefWidth="200.0" styleClass="sidebar-button" text="Invoices" />
+				<Button fx:id="ret_but" maxWidth="1.7976931348623157E308"
+					mnemonicParsing="false" onAction="#return_click" prefWidth="200.0"
+					styleClass="sidebar-button" text="Return" />
+
+
+				<Button fx:id="Statistics_but" mnemonicParsing="false"
+					onAction="#statistics_click" styleClass="sidebar-button"
+					text="Statistics" />
+			</children>
+			<padding>
+				<Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+			</padding>
+		</VBox>
+	</left>
+
+	<center>
+		<VBox spacing="20.0" BorderPane.alignment="CENTER">
+			<children>
+				<HBox alignment="CENTER_LEFT" prefHeight="100.0"
+					prefWidth="200.0" spacing="15.0">
+					<children>
+						<VBox prefHeight="100.0" prefWidth="220.0" spacing="8.0"
+							styleClass="v1">
+							<padding>
+								<Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+							</padding>
+							<children>
+								<Label styleClass="v1_label1" text="Total Revenue" />
+								<Label fx:id="totalRevenueLabel" styleClass="v1_label2"
+									text="\$0" />
+							</children>
+						</VBox>
+
+						<VBox prefHeight="100.0" prefWidth="220.0" spacing="8.0"
+							styleClass="v2">
+							<padding>
+								<Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+							</padding>
+							<children>
+								<Label styleClass="v2_label1" text="New Customers" />
+								<Label fx:id="newCustomersLabel" styleClass="v2_label2"
+									text="0" />
+							</children>
+						</VBox>
+
+						<VBox prefHeight="100.0" prefWidth="220.0" spacing="8.0"
+							styleClass="v3">
+							<padding>
+								<Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+							</padding>
+							<children>
+								<Label styleClass="v3_label1" text="Top Product" />
+								<Label fx:id="topProductLabel" styleClass="v3_label2"
+									text="-" />
+							</children>
+						</VBox>
+					</children>
+				</HBox>
+
+				<HBox prefHeight="300.0" prefWidth="200.0" spacing="15.0">
+					<children>
+						<VBox styleClass="line_chart" HBox.hgrow="ALWAYS">
+							<children>
+								<LineChart fx:id="salesLineChart" prefWidth="500.0"
+									title="Monthly Sales Trend">
+									<xAxis>
+										<CategoryAxis side="BOTTOM" />
+									</xAxis>
+									<yAxis>
+										<NumberAxis side="LEFT" />
+									</yAxis>
+								</LineChart>
+							</children>
+							<padding>
+								<Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+							</padding>
+						</VBox>
+
+						<VBox styleClass="pie_chart" HBox.hgrow="ALWAYS">
+							<children>
+								<PieChart fx:id="categoryPieChart" prefWidth="300.0"
+									title="Product Category Distribution" />
+							</children>
+							<padding>
+								<Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+							</padding>
+						</VBox>
+					</children>
+				</HBox>
+
+				<TableView fx:id="table" onMouseClicked="#show_row_table"
+					prefHeight="200.0" prefWidth="200.0" styleClass="table"
+					VBox.vgrow="ALWAYS">
+					<columns>
+						<TableColumn prefWidth="75.0" text="C1" />
+						<TableColumn prefWidth="75.0" text="C2" />
+					</columns>
+					<columnResizePolicy>
+						<TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+					</columnResizePolicy>
+				</TableView>
+			</children>
+			<padding>
+				<Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+			</padding>
+		</VBox>
+	</center>
+
+	<right>
+		<VBox prefHeight="200.0" prefWidth="260.0" spacing="10.0"
+			styleClass="vright" BorderPane.alignment="CENTER">
+			<padding>
+				<Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+			</padding>
+			<children>
+				<Label fx:id="entity_name" alignment="CENTER"
+					maxWidth="1.7976931348623157E308" styleClass="entityla"
+					text="Enrity Name">
+					<font>
+						<Font name="System Bold" size="16.0" />
+					</font>
+				</Label>
+
+				<GridPane hgap="10.0" vgap="10.0">
+					<columnConstraints>
+						<ColumnConstraints hgrow="SOMETIMES"
+							minWidth="10.0" />
+					</columnConstraints>
+					<rowConstraints>
+						<RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+						<RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+						<RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+						<RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+						<RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+						<RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+						<RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+						<RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+						<RowConstraints minHeight="10.0" prefHeight="30.0"
+							vgrow="SOMETIMES" />
+						<RowConstraints minHeight="10.0" prefHeight="30.0"
+							vgrow="SOMETIMES" />
+						<RowConstraints minHeight="10.0" prefHeight="30.0"
+							vgrow="SOMETIMES" />
+						<RowConstraints minHeight="10.0" prefHeight="30.0"
+							vgrow="SOMETIMES" />
+						<RowConstraints minHeight="10.0" prefHeight="30.0"
+							vgrow="SOMETIMES" />
+					</rowConstraints>
+					<children>
+						<Label fx:id="id_label" text="ID"
+							GridPane.halignment="RIGHT" />
+						<TextField fx:id="id_text"
+							maxWidth="1.7976931348623157E308" styleClass="all_textf"
+							GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" />
+						<Label fx:id="name_label" text="Name"
+							GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
+						<TextField fx:id="name_text"
+							maxWidth="1.7976931348623157E308" styleClass="all_textf"
+							GridPane.hgrow="ALWAYS" GridPane.rowIndex="3" />
+						<Label fx:id="phone_label" text="Phone_Number"
+							GridPane.halignment="RIGHT" GridPane.rowIndex="4" />
+						<TextField fx:id="phone_text"
+							maxWidth="1.7976931348623157E308" styleClass="all_textf"
+							GridPane.hgrow="ALWAYS" GridPane.rowIndex="5" />
+						<Label fx:id="address_label" text="Address"
+							GridPane.halignment="RIGHT" GridPane.rowIndex="6" />
+						<TextField fx:id="address_text"
+							maxWidth="1.7976931348623157E308" styleClass="all_textf"
+							GridPane.hgrow="ALWAYS" GridPane.rowIndex="7" />
+						<Label fx:id="email_label" text="Email"
+							GridPane.halignment="RIGHT" GridPane.rowIndex="8" />
+						<TextField fx:id="email_text" GridPane.rowIndex="9" />
+						<Label fx:id="price_label" text="Price"
+							GridPane.halignment="RIGHT" GridPane.rowIndex="10" />
+						<TextField fx:id="price_text" GridPane.rowIndex="11" />
+					</children>
+				</GridPane>
+
+				<HBox alignment="CENTER_RIGHT" prefHeight="100.0"
+					prefWidth="200.0" spacing="10.0">
+					<children>
+						<Button fx:id="add_but" mnemonicParsing="false"
+							onAction="#Add_function" styleClass="button_style" text="Add" />
+						<Button fx:id="upd_but" mnemonicParsing="false"
+							onAction="#Update_function" styleClass="button_style"
+							text="Update" />
+						<Button fx:id="del_but" mnemonicParsing="false"
+							onAction="#Delete_function" styleClass="button_style"
+							text="Delete" />
+					</children>
+				</HBox>
+			</children>
+		</VBox>
+	</right>
+
+	<top>
+		<HBox prefHeight="60.0" prefWidth="200.0" spacing="10.0"
+			styleClass="top" BorderPane.alignment="CENTER_LEFT">
+			<padding>
+				<Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />
+			</padding>
+			<children>
+				<Label styleClass="top_titile"
+					text="House of Athletes – Sales Overview" />
+				<Region prefHeight="200.0" prefWidth="200.0"
+					HBox.hgrow="ALWAYS" />
+				<HBox spacing="10.0">
+					<children>
+						<TextField fx:id="search_fa" prefWidth="200.0"
+							promptText="Search" styleClass="top_search" />
+						<Button fx:id="sear_but" mnemonicParsing="false"
+							onAction="#search_click" styleClass="button_style" text="Search" />
+					</children>
+				</HBox>
+			</children>
+		</HBox>
+	</top>
+</BorderPane>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+	xmlns:fx="http://javafx.com/fxml/1"
+	fx:controller="application.StatisticsController" spacing="12"
+	prefWidth="900" prefHeight="600" style="-fx-padding:15;">
+
+	<Label text="Statistics"
+		style="-fx-font-size:22; -fx-font-weight:bold;" />
+
+	<HBox spacing="10">
+		<ComboBox fx:id="statsCombo" promptText="Choose Statistics"
+			prefWidth="420" />
+
+		<TextField fx:id="paramField"
+			promptText="Parameter (brand / category / payment / orderId ...)"
+			prefWidth="280" />
+
+		<TextField fx:id="monthField" promptText="Month (1-12)"
+			prefWidth="110" />
+
+		<TextField fx:id="yearField" promptText="Year (e.g. 2026)"
+			prefWidth="120" />
+
+		<Button text="Run" onAction="#runQuery" />
+	</HBox>
+
+	<Label fx:id="hintLabel" text="" style="-fx-text-fill:#666;" />
+	<Label fx:id="resultLabel" text="" style="-fx-font-size:14;" />
+
+	<TableView fx:id="statsTable" prefHeight="450" />
+</VBox>

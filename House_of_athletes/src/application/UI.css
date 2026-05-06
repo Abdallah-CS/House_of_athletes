@@ -1,0 +1,187 @@
+.sidebar {
+	
+	-fx-background-color:#1e1e2f;
+}
+
+.sidebar-button {
+	
+	-fx-background-color: transparent;
+	-fx-text-fill: white;
+	-fx-font-size: 14.0px;
+	-fx-alignment: CENTER_LEFT;
+	-fx-padding: 10.0 15.0;
+}
+
+.sidebar-button:hover {
+	
+	-fx-background-color: #2a2a40;
+}
+
+.top {
+	
+	-fx-background-color: #ffffff;
+	-fx-border-color: #e0e0e0;
+	-fx-border-width: 0.0 0.0 1.0 0.0;
+}
+
+.top_titile {
+	
+	-fx-font-size : 18.0px;
+	-fx-font-weight : bold;
+	-fx-text-fill : #333333;
+}
+
+.top_search {
+	
+	-fx-background-radius : 6.0;
+	-fx-border-radius : 6.0;
+	-fx-border-color : #cccccc;
+	-fx-padding : 6.0 10.0; 
+}
+
+
+.v1 {
+	
+	-fx-background-color : white;
+	-fx-background-radius : 10.0;
+	-fx-padding : 15.0;
+	-fx-effect : dropshadow(gaussian, rgba(0.0,0.0,0.0,0.1), 8.0, 0.0, 0.0, 2.0);
+}
+
+
+.v1_label1 {
+	
+	-fx-font-size : 13.0px;
+	-fx-text-fill: #666666;
+}
+
+
+.v1_label2 {
+	
+	-fx-font-size: 22.0px;
+	-fx-font-weight: bold;
+	-fx-text-fill : #2c2c2c;
+}
+
+.v2 {
+	
+	-fx-background-color : white;
+	-fx-background-radius : 10.0;
+	-fx-padding : 15.0;
+	-fx-effect : dropshadow(gaussian, rgba(0.0,0.0,0.0,0.1), 8.0, 0.0, 0.0, 2.0);
+}
+
+
+.v2_label1 {
+	
+	-fx-font-size : 13.0px;
+	-fx-text-fill: #666666;
+}
+
+
+.v2_label2 {
+	
+	-fx-font-size: 22.0px;
+	-fx-font-weight: bold;
+	-fx-text-fill : #2c2c2c;
+}
+
+.v3 {
+	
+	-fx-background-color : white;
+	-fx-background-radius : 10.0;
+	-fx-padding : 15.0;
+	-fx-effect : dropshadow(gaussian, rgba(0.0,0.0,0.0,0.1), 8.0, 0.0, 0.0, 2.0);
+}
+
+
+.v3_label1 {
+	
+	-fx-font-size : 13.0px;
+	-fx-text-fill: #666666;
+}
+
+
+.v3_label2 {
+	
+	-fx-font-size: 22.0px; 
+	-fx-font-weight: bold;
+	-fx-text-fill : #2c2c2c;
+}
+
+
+.line_chart {
+	
+	-fx-background-color : white;
+	-fx-background-radius : 10.0;
+	-fx-padding : 10.0;
+	-fx-effect : dropshadow(gaussian, rgba(0.0,0.0,0.0,0.08), 8.0, 0.0, 0.0, 2.0);
+}
+
+.pie_chart {
+	
+	-fx-background-color : white;
+	-fx-background-radius : 10.0;
+	-fx-padding : 10.0;
+	-fx-effect : dropshadow(gaussian, rgba(0.0,0.0,0.0,0.08), 8.0, 0.0, 0.0, 2.0);
+}
+
+.table {
+	
+	-fx-background-color: white;
+	-fx-background-radius : 10.0;	
+	-fx-border-radius : 10.0;	
+	-fx-border-color : #e0e0e0;
+}
+
+.table.column-header-background {
+	
+	-fx-background-color : #f5f5f5;
+	-fx-background-radius : 10.0 10.0 0.0 0.0;
+}
+
+.table.column-header {
+	
+	-fx-font-size : 13.0px;
+	-fx-text-fill : #333333;
+}
+
+.table.table-row-cell {
+	
+	-fx-cell-size : 38.0px;
+}
+
+.vright {
+	
+	-fx-background-color : #ffffff;
+	-fx-border-color : #e0e0e0;
+	-fx-border-width : 0.0 0.0 0.0 1.0;
+}
+
+.entityla {
+	
+	-fx-font-size : 16.0px;
+	-fx-font-weight : bold;
+	-fx-padding : 0.0 0.0 10.0 0.0;
+}
+
+.all_textf {
+	
+	-fx-background-radius : 6.0;
+	-fx-border-radius : 6.0;
+	-fx-border-color : #cccccc;
+	-fx-padding : 6.0 8.0;
+}
+
+.button_style {
+	
+	-fx-background-color : #1e1e2f;
+	-fx-text-fill : white;
+	-fx-background-radius : 6.0;
+	-fx-padding : 6.0 14.0;
+}
+
+.button_style:hover {
+	
+	-fx-background-color : #2a2a40;
+}
